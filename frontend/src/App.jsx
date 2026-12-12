@@ -1,9 +1,16 @@
+import { Route, Routes } from "react-router-dom";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+
 const App = () => {
   return (
-    <div>
-      App Here
-    </div>
-  )
-}
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/" element={<Dashboard />} />
+    </Routes>
+  );
+};
 
-export default App
+export default App;
