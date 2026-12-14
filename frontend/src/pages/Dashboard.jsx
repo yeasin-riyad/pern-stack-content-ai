@@ -15,6 +15,20 @@ import {
 
 import { Link } from "react-router-dom";
 
+
+import { useEffect, useState } from "react";
+import {
+  Search,
+  Clock,
+  ChevronLeft,
+  ChevronRight,
+  RefreshCw,
+} from "lucide-react";
+
+import { Input } from "@/components/ui/input";
+import { getMyContent } from "../../services/content.service";
+
+
 const tools = [
   {
     title: "Blog Generator",
@@ -40,6 +54,54 @@ const tools = [
 ];
 
 const Dashboard = ({ user, onLogout }) => {
+
+
+const [contents, setContents] = useState([]);
+const [pagination, setPagination] = useState({
+  totalContents: 0,
+  totalPages: 0,
+  currentPage: 1,
+  pageLimit: 6,
+  hasNextPage: false,
+  hasPrevPage: false,
+});
+
+const [search, setSearch] = useState("");
+const [typeFilter, setTypeFilter] = useState("");
+const [sortOrder, setSortOrder] = useState("desc");
+
+const [loadingContents, setLoadingContents] = useState(true);
+const [contentError, setContentError] = useState("");
+
+const fetchMyContents = async () => {
+  try {
+    setLoadingContents(true);
+    setContentError("");
+
+    const result = await getMyContent({
+      page: pagination.currentPage,
+      limit: pagination.pageLimit,
+      search,
+      type: typeFilter || undefined,
+      sortBy: "createdAt",
+      sortOrder,
+    });
+
+    setContents(result.contents);
+    setPagination(result.pagination);
+  } catch (error) {
+    setContentError(
+      error.response?.data?.message || "Failed to load your contents."
+    );
+  } finally {
+    setLoadingContents(false);
+  }
+};
+
+useEffect(() => {
+  fetchMyContents();
+}, [pagination.currentPage, search, typeFilter, sortOrder]);
+
   return (
     <div className="min-h-screen bg-[#101916]">
       <Navbar user={user} onLogout={onLogout} />
@@ -163,6 +225,197 @@ const Dashboard = ({ user, onLogout }) => {
             </div>
           </div>
         </section>
+
+
+
+{/* My Contents Section */}
+<section className="mt-12">
+  {/* Heading */}
+  <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <div className="mb-2 flex items-center gap-2 text-[#79B99A]">
+        <FileText className="h-5 w-5" />
+        <span className="text-sm font-semibold">Your Library</span>
+      </div>
+
+      <h2 className="text-xl font-bold text-[#E8EEE9] sm:text-2xl">
+        My Contents
+      </h2>
+
+      <p className="mt-2 text-sm text-[#899B8E]">
+        View and manage your previously generated content.
+      </p>
+    </div>
+
+    <div className="text-sm text-[#899B8E]">
+      {pagination.totalContents} total contents
+    </div>
+  </div>
+
+  {/* Search and Filters */}
+  <div className="mb-6 flex flex-col gap-3 sm:flex-row">
+    <div className="relative flex-1">
+      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718477]" />
+
+      <Input
+        value={search}
+        onChange={(e) => {
+          setSearch(e.target.value);
+          setPagination((prev) => ({
+            ...prev,
+            currentPage: 1,
+          }));
+        }}
+        placeholder="Search your contents..."
+        className="h-11 border-[#34473A] bg-[#17221D] pl-10 text-[#E8EEE9] placeholder:text-[#718477]"
+      />
+    </div>
+
+    <select
+      value={typeFilter}
+      onChange={(e) => {
+        setTypeFilter(e.target.value);
+        setPagination((prev) => ({
+          ...prev,
+          currentPage: 1,
+        }));
+      }}
+      className="h-11 rounded-md border border-[#34473A] bg-[#17221D] px-3 text-sm text-[#E8EEE9] outline-none"
+    >
+      <option value="">All Types</option>
+      <option value="BLOG">Blog</option>
+      <option value="YOUTUBE_DESCRIPTION">YouTube Description</option>
+      <option value="SOCIAL_CAPTION">Social Caption</option>
+    </select>
+
+    <select
+      value={sortOrder}
+      onChange={(e) => {
+        setSortOrder(e.target.value);
+        setPagination((prev) => ({
+          ...prev,
+          currentPage: 1,
+        }));
+      }}
+      className="h-11 rounded-md border border-[#34473A] bg-[#17221D] px-3 text-sm text-[#E8EEE9] outline-none"
+    >
+      <option value="desc">Newest First</option>
+      <option value="asc">Oldest First</option>
+    </select>
+  </div>
+
+  {/* Content Cards */}
+  {loadingContents ? (
+    <div className="flex min-h-40 items-center justify-center rounded-xl border border-[#29382F] bg-[#17221D]">
+      <RefreshCw className="h-6 w-6 animate-spin text-[#79B99A]" />
+    </div>
+  ) : contentError ? (
+    <div className="rounded-xl border border-[#29382F] bg-[#17221D] p-6 text-center">
+      <p className="text-sm text-red-400">{contentError}</p>
+
+      <button
+        onClick={fetchMyContents}
+        className="mt-3 text-sm font-medium text-[#79B99A] hover:underline"
+      >
+        Try again
+      </button>
+    </div>
+  ) : contents.length === 0 ? (
+    <div className="rounded-xl border border-[#29382F] bg-[#17221D] px-6 py-12 text-center">
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#1D3026]">
+        <Sparkles className="h-6 w-6 text-[#79B99A]" />
+      </div>
+
+      <h3 className="font-semibold text-[#E8EEE9]">
+        No contents found
+      </h3>
+
+      <p className="mt-2 text-sm text-[#899B8E]">
+        Your generated contents will appear here.
+      </p>
+    </div>
+  ) : (
+    <>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {contents.map((content) => (
+          <Card
+            key={content.id}
+            className="border-[#29382F] bg-[#17221D] shadow-none transition-colors hover:border-[#65A987]/50"
+          >
+            <CardContent className="flex h-full flex-col p-5">
+              <div className="mb-4 flex items-center justify-between">
+                <span className="rounded-md border border-[#34473A] bg-[#111B15] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#79B99A]">
+                  {content.type.replaceAll("_", " ")}
+                </span>
+
+                <Clock className="h-4 w-4 text-[#718477]" />
+              </div>
+
+              <h3 className="line-clamp-2 text-base font-semibold text-[#E8EEE9]">
+                {content.title}
+              </h3>
+
+              <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#899B8E]">
+                {content.content}
+              </p>
+
+              <div className="mt-auto border-t border-[#29382F] pt-4">
+                <p className="text-xs text-[#718477]">
+                  {new Date(content.createdAt).toLocaleDateString(
+                    "en-US",
+                    {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    }
+                  )}
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Pagination */}
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-[#899B8E]">
+          Page {pagination.currentPage} of {pagination.totalPages}
+        </p>
+
+        <div className="flex items-center gap-2">
+          <button
+            disabled={!pagination.hasPrevPage}
+            onClick={() =>
+              setPagination((prev) => ({
+                ...prev,
+                currentPage: prev.currentPage - 1,
+              }))
+            }
+            className="flex h-9 items-center gap-1 rounded-md border border-[#34473A] px-3 text-sm text-[#E8EEE9] transition-colors hover:bg-[#1D3026] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            Previous
+          </button>
+
+          <button
+            disabled={!pagination.hasNextPage}
+            onClick={() =>
+              setPagination((prev) => ({
+                ...prev,
+                currentPage: prev.currentPage + 1,
+              }))
+            }
+            className="flex h-9 items-center gap-1 rounded-md border border-[#34473A] px-3 text-sm text-[#E8EEE9] transition-colors hover:bg-[#1D3026] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Next
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    </>
+  )}
+</section>
+
 
       </main>
     </div>
