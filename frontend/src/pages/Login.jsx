@@ -184,7 +184,7 @@ const Login = ({ onLogin }) => {
         </div>
 
         {/* Right Side - Login Form */}
-        <div className="no-scrollbar flex items-center justify-center overflow-y-auto px-5 py-6 sm:px-8 lg:px-10">
+        <div className="flex items-center justify-center px-5 py-6 sm:px-8 lg:px-10">
           <div className="w-full max-w-md">
             {/* Mobile Logo */}
             <div className="mb-6 flex items-center justify-center gap-2 lg:hidden">
@@ -212,7 +212,7 @@ const Login = ({ onLogin }) => {
               </p>
             </div>
 
-            <Card className="border-0 bg-transparent p-0 shadow-none">
+            <Card className="border-0 bg-transparent p-2 shadow-none">
               <CardContent className="p-0">
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {/* Email */}

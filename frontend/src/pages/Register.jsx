@@ -117,7 +117,7 @@ const Register = ({ onRegister }) => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#101916] p-4 lg:h-screen lg:overflow-hidden">
-      <div className="grid w-full max-w-6xl overflow-hidden rounded-xl border border-[#29382F] bg-[#17221D] lg:h-full lg:max-h-[min(92vh,760px)] lg:grid-cols-2">
+      <div className="grid w-full max-w-6xl overflow-auto no-scrollbar rounded-xl border border-[#29382F] bg-[#17221D] lg:h-full lg:max-h-[min(92vh,760px)] lg:grid-cols-2">
         {/* Left Side - Branding */}
         <div className="relative hidden flex-col justify-between overflow-hidden bg-[#1D3026] p-8 text-[#E8EEE9] lg:flex">
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
@@ -203,11 +203,11 @@ const Register = ({ onRegister }) => {
               </p>
             </div>
 
-            <Card className="border-0 bg-transparent p-0 shadow-none">
+            <Card className="border-0 bg-transparent p-2 shadow-none">
               <CardContent className="p-0">
-                <form onSubmit={handleSubmit} className="space-y-3">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   {/* Full Name */}
-                  <div className="space-y-1">
+                  <div className="space-y-2">
                     <Label htmlFor="name" className="text-[#C7D4CA]">
                       Full name
                     </Label>
@@ -294,7 +294,7 @@ const Register = ({ onRegister }) => {
                     </div>
 
                     <p className="text-xs text-[#718477]">
-                      Must be at least 6 characters.
+                      Must be at least 8 characters.
                     </p>
                   </div>
 
