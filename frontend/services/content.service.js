@@ -13,3 +13,8 @@ export const getMyContent = async (params = {}) => {
 
   return data;
 };
+
+export const deleteMyContent = async (id) => {
+  const { data } = await api.delete(`/content/my-content/${id}`);
+  return data;
+};

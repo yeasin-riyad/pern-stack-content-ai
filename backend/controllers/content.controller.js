@@ -297,3 +297,53 @@ export const getMyContent = async (req, res) => {
     });
   }
 };
+
+
+
+
+
+export const deleteMyContent = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!id) {
+      return res.status(400).json({
+        success: false,
+        message: "Content ID is required.",
+      });
+    }
+
+    // Find content belonging to the logged-in user
+    const content = await prisma.generatedContent.findFirst({
+      where: {
+        id,
+        userId: req.user.id,
+      },
+    });
+
+    if (!content) {
+      return res.status(404).json({
+        success: false,
+        message: "Content not found.",
+      });
+    }
+
+    await prisma.generatedContent.delete({
+      where: {
+        id: content.id,
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Content deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete content error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to delete content.",
+    });
+  }
+};

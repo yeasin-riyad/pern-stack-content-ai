@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -13,7 +12,6 @@ import {
   WandSparkles,
 } from "lucide-react";
 
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -23,7 +21,6 @@ import { registerUser } from "../../services/auth.service";
 const Register = ({ onRegister }) => {
   const navigate = useNavigate();
 
-  // Form values
   const [values, setValues] = useState({
     name: "",
     email: "",
@@ -31,13 +28,11 @@ const Register = ({ onRegister }) => {
     confirmPassword: "",
   });
 
-  // UI states
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -49,7 +44,6 @@ const Register = ({ onRegister }) => {
     setError("");
   };
 
-  // Handle registration
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -92,52 +86,51 @@ const Register = ({ onRegister }) => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#101916] p-4 md:p-8">
-      <div className="grid w-full max-w-6xl overflow-hidden rounded-xl border border-[#29382F] bg-[#17221D] lg:grid-cols-2">
-
+    <div className="flex min-h-screen items-center justify-center bg-[#101916] p-4 lg:h-screen lg:overflow-hidden">
+      <div className="grid w-full max-w-6xl overflow-hidden rounded-xl border border-[#29382F] bg-[#17221D] lg:h-full lg:max-h-[min(92vh,760px)] lg:grid-cols-2">
         {/* Left Side - Branding */}
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#1D3026] p-12 text-[#E8EEE9] lg:flex">
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#1D3026] p-8 text-[#E8EEE9] lg:flex">
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
           <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-emerald-300/10 blur-3xl" />
 
           {/* Logo */}
           <div className="relative z-10 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
-              <Sparkles className="h-6 w-6" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
+              <Sparkles className="h-5 w-5" />
             </div>
 
-            <span className="text-2xl font-bold tracking-tight">
+            <span className="text-xl font-bold tracking-tight">
               ContentAI
             </span>
           </div>
 
           {/* Main Content */}
-          <div className="relative z-10 my-12">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm">
-              <WandSparkles className="h-4 w-4" />
+          <div className="relative z-10 my-4">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs">
+              <WandSparkles className="h-3.5 w-3.5" />
               Your AI Content Partner
             </div>
 
-            <h1 className="max-w-lg text-5xl font-bold leading-tight tracking-tight">
+            <h1 className="max-w-lg text-3xl font-bold leading-tight tracking-tight xl:text-4xl">
               Turn your ideas into
               <span className="text-[#79B99A]"> amazing content.</span>
             </h1>
 
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-[#B7C9BC]">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#B7C9BC]">
               Create engaging blogs, YouTube descriptions, and social media
               captions in seconds with the power of AI.
             </p>
 
-            <div className="mt-10 space-y-5">
+            <div className="mt-5 space-y-2.5">
               {[
                 "Generate high-quality blog posts",
                 "Create engaging YouTube descriptions",
                 "Write captivating social media captions",
               ].map((feature) => (
-                <div key={feature} className="flex items-center gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-[#79B99A]" />
+                <div key={feature} className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#79B99A]" />
 
-                  <span className="text-sm font-medium text-white/90">
+                  <span className="text-xs font-medium text-white/90">
                     {feature}
                   </span>
                 </div>
@@ -146,45 +139,43 @@ const Register = ({ onRegister }) => {
           </div>
 
           {/* Footer */}
-          <div className="relative z-10 text-sm text-[#899B8E]">
+          <div className="relative z-10 text-xs text-[#899B8E]">
             © 2026 ContentAI. Create something amazing.
           </div>
         </div>
 
         {/* Right Side - Register Form */}
-        <div className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-12">
+        <div className="flex items-center justify-center px-5 py-6 sm:px-8 lg:px-10">
           <div className="w-full max-w-md">
-
             {/* Mobile Logo */}
-            <div className="mb-10 flex items-center justify-center gap-2 lg:hidden">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1D3026] text-[#79B99A]">
-                <Sparkles className="h-5 w-5" />
+            <div className="mb-5 flex items-center justify-center gap-2 lg:hidden">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D3026] text-[#79B99A]">
+                <Sparkles className="h-4 w-4" />
               </div>
 
-              <span className="text-xl font-bold text-[#E8EEE9]">
+              <span className="text-lg font-bold text-[#E8EEE9]">
                 ContentAI
               </span>
             </div>
 
             {/* Heading */}
-            <div className="mb-8">
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#1D3026] text-[#79B99A]">
-                <Sparkles className="h-6 w-6" />
+            <div className="mb-4">
+              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1D3026] text-[#79B99A]">
+                <Sparkles className="h-5 w-5" />
               </div>
 
-              <h2 className="text-3xl font-bold tracking-tight text-[#E8EEE9]">
+              <h2 className="text-2xl font-bold tracking-tight text-[#E8EEE9]">
                 Create your account
               </h2>
 
-              <p className="mt-2 text-sm leading-relaxed text-[#899B8E]">
+              <p className="mt-1 text-sm leading-relaxed text-[#899B8E]">
                 Start creating amazing content with AI. It only takes a minute.
               </p>
             </div>
 
-            <Card className="border-0 bg-transparent p-0 shadow-none">
+            <Card className="border-0 bg-transparent p-2 shadow-none">
               <CardContent className="p-0">
-                <form onSubmit={handleSubmit} className="space-y-5">
-
+                <form onSubmit={handleSubmit} className="space-y-4">
                   {/* Full Name */}
                   <div className="space-y-2">
                     <Label htmlFor="name" className="text-[#C7D4CA]">
@@ -204,13 +195,13 @@ const Register = ({ onRegister }) => {
                         required
                         autoComplete="name"
                         disabled={loading}
-                        className="h-12 border-[#34473A] bg-[#111B15] pl-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
+                        className="h-10 border-[#34473A] bg-[#111B15] pl-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
                       />
                     </div>
                   </div>
 
                   {/* Email */}
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     <Label htmlFor="email" className="text-[#C7D4CA]">
                       Email address
                     </Label>
@@ -228,13 +219,13 @@ const Register = ({ onRegister }) => {
                         required
                         autoComplete="email"
                         disabled={loading}
-                        className="h-12 border-[#34473A] bg-[#111B15] pl-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
+                        className="h-10 border-[#34473A] bg-[#111B15] pl-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
                       />
                     </div>
                   </div>
 
                   {/* Password */}
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     <Label htmlFor="password" className="text-[#C7D4CA]">
                       Password
                     </Label>
@@ -253,7 +244,7 @@ const Register = ({ onRegister }) => {
                         minLength={8}
                         autoComplete="new-password"
                         disabled={loading}
-                        className="h-12 border-[#34473A] bg-[#111B15] pl-10 pr-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
+                        className="h-10 border-[#34473A] bg-[#111B15] pl-10 pr-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
                       />
 
                       <button
@@ -278,7 +269,7 @@ const Register = ({ onRegister }) => {
                   </div>
 
                   {/* Confirm Password */}
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     <Label
                       htmlFor="confirmPassword"
                       className="text-[#C7D4CA]"
@@ -299,7 +290,7 @@ const Register = ({ onRegister }) => {
                         required
                         autoComplete="new-password"
                         disabled={loading}
-                        className="h-12 border-[#34473A] bg-[#111B15] pl-10 pr-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
+                        className="h-10 border-[#34473A] bg-[#111B15] pl-10 pr-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
                       />
 
                       <button
@@ -327,7 +318,7 @@ const Register = ({ onRegister }) => {
                   {error && (
                     <div
                       role="alert"
-                      className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400"
+                      className="rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-400"
                     >
                       {error}
                     </div>
@@ -337,7 +328,7 @@ const Register = ({ onRegister }) => {
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="h-12 w-full bg-[#65A987] font-semibold text-[#101916] hover:bg-[#79B99A] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="h-10 w-full bg-[#65A987] font-semibold text-[#101916] hover:bg-[#79B99A] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {loading ? "Creating account..." : "Create Account"}
 
@@ -346,7 +337,7 @@ const Register = ({ onRegister }) => {
                 </form>
 
                 {/* Login Link */}
-                <p className="mt-8 text-center text-sm text-[#899B8E]">
+                <p className="mt-4 text-center text-sm text-[#899B8E]">
                   Already have an account?{" "}
                   <Link
                     to="/login"
@@ -357,7 +348,7 @@ const Register = ({ onRegister }) => {
                 </p>
 
                 {/* Terms */}
-                <p className="mt-6 text-center text-xs leading-relaxed text-[#718477]">
+                <p className="mt-3 text-center text-xs leading-relaxed text-[#718477]">
                   By creating an account, you agree to our{" "}
                   <Link
                     to="/terms"
