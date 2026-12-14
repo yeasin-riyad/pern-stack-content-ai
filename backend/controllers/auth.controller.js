@@ -9,10 +9,12 @@ const generateToken = (userId, res) => {
     expiresIn: process.env.JWT_EXPIRES_IN || "7d",
   });
 
+  const isProduction = process.env.NODE_ENV === "production";
+
   res.cookie("token", token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    secure: isProduction, // প্রোডাকশনে HTTPS বাধ্যতামূলক (true)
+    sameSite: isProduction ? "none" : "lax", 
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 
@@ -188,10 +190,12 @@ export const getMe = async (req, res) => {
 
 
 export const logout = async (req, res) => {
+  const isProduction = process.env.NODE_ENV === "production";
+
   res.clearCookie("token", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
   });
 
   return res.status(200).json({
