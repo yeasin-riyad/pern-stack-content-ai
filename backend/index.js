@@ -2,7 +2,9 @@ import express from "express";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import { connectDb } from "./lib/config.js";
-import authRouter from "./routes/auth.routes.js"
+import authRouter from "./routes/auth.routes.js";
+import contentRoutes from "./routes/content.routes.js";
+
 import cors from "cors"
 dotenv.config();
 const app = express();
@@ -19,7 +21,8 @@ app.use(cookieParser());
 
 const PORT = process.env.PORT || 5000;
 
-app.use("/api/auth",authRouter)
+app.use("/api/auth",authRouter);
+app.use("/api/content", contentRoutes);
 
 const startServer = async () => {
   await connectDb();
