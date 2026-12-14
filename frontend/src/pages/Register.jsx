@@ -10,13 +10,19 @@ import {
   ArrowRight,
   CheckCircle2,
   WandSparkles,
+  Zap,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { registerUser } from "../../services/auth.service";
+import { registerUser, loginUser } from "../../services/auth.service";
+
+const DEMO_CREDENTIALS = {
+  email: "mazumderyeasin98@gmail.com",
+  password: "12345678",
+};
 
 const Register = ({ onRegister }) => {
   const navigate = useNavigate();
@@ -85,9 +91,33 @@ const Register = ({ onRegister }) => {
     }
   };
 
+  const handleDemoLogin = async () => {
+    setError("");
+
+    try {
+      setLoading(true);
+
+      const result = await loginUser(DEMO_CREDENTIALS);
+
+      if (onRegister && result.user) {
+        onRegister(result.user);
+      }
+
+      navigate("/dashboard", { replace: true });
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          "Demo login failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#101916] p-4 lg:h-screen lg:overflow-hidden">
-      <div className="grid w-full max-w-6xl overflow-auto no-scrollbar rounded-xl border border-[#29382F] bg-[#17221D] lg:h-full lg:max-h-[min(92vh,760px)] lg:grid-cols-2">
+      <div className="grid w-full max-w-6xl overflow-hidden rounded-xl border border-[#29382F] bg-[#17221D] lg:h-full lg:max-h-[min(92vh,760px)] lg:grid-cols-2">
         {/* Left Side - Branding */}
         <div className="relative hidden flex-col justify-between overflow-hidden bg-[#1D3026] p-8 text-[#E8EEE9] lg:flex">
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
@@ -145,7 +175,7 @@ const Register = ({ onRegister }) => {
         </div>
 
         {/* Right Side - Register Form */}
-        <div className="flex items-center justify-center px-5 py-6 sm:px-8 lg:px-10">
+        <div className="no-scrollbar flex items-center justify-center overflow-y-auto px-5 py-6 sm:px-8 lg:px-10">
           <div className="w-full max-w-md">
             {/* Mobile Logo */}
             <div className="mb-5 flex items-center justify-center gap-2 lg:hidden">
@@ -173,11 +203,11 @@ const Register = ({ onRegister }) => {
               </p>
             </div>
 
-            <Card className="border-0 bg-transparent p-2 shadow-none">
+            <Card className="border-0 bg-transparent p-0 shadow-none">
               <CardContent className="p-0">
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-3">
                   {/* Full Name */}
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     <Label htmlFor="name" className="text-[#C7D4CA]">
                       Full name
                     </Label>
@@ -264,7 +294,7 @@ const Register = ({ onRegister }) => {
                     </div>
 
                     <p className="text-xs text-[#718477]">
-                      Must be at least 8 characters.
+                      Must be at least 6 characters.
                     </p>
                   </div>
 
@@ -335,6 +365,29 @@ const Register = ({ onRegister }) => {
                     {!loading && <ArrowRight className="ml-2 h-4 w-4" />}
                   </Button>
                 </form>
+
+                {/* Divider */}
+                <div className="my-4 flex items-center gap-3">
+                  <div className="h-px flex-1 bg-[#29382F]" />
+                  <span className="text-xs text-[#718477]">or</span>
+                  <div className="h-px flex-1 bg-[#29382F]" />
+                </div>
+
+                {/* Demo Login */}
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleDemoLogin}
+                  disabled={loading}
+                  className="h-10 w-full border-[#405347] bg-transparent font-semibold text-[#E8EEE9] hover:bg-[#1D3026] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Zap className="mr-2 h-4 w-4 text-[#79B99A]" />
+                  Try Demo Account
+                </Button>
+
+                <p className="mt-2 text-center text-xs text-[#718477]">
+                  Demo: mazumderyeasin98@gmail.com / 12345678
+                </p>
 
                 {/* Login Link */}
                 <p className="mt-4 text-center text-sm text-[#899B8E]">
