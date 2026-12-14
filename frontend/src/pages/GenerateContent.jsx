@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { generateContent } from "../../services/content.service";
 
 const validTypes = [
   "BLOG",
@@ -46,27 +47,28 @@ const GenerateContent = ({ user, onLogout }) => {
     }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+ const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    if (!formData.topic.trim()) {
-      return;
-    }
+  if (!formData.topic.trim()) return;
 
-    try {
-      setLoading(true);
+  try {
+    setLoading(true);
 
-      // TODO: Connect your content generation API here.
-      console.log({
-        ...formData,
-        type,
-      });
-    } catch (error) {
-      console.error("Content generation failed:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    const result = await generateContent({
+      ...formData,
+      type,
+    });
+
+    console.log(result.generatedContent);
+  } catch (error) {
+    console.error(
+      error.response?.data?.message || "Content generation failed."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="flex h-screen flex-col bg-[#101916]">

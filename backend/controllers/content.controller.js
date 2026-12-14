@@ -173,3 +173,127 @@ export const generateContent = async (req, res) => {
     });
   }
 };
+
+
+
+
+export const getMyContent = async (req, res) => {
+  try {
+    const {
+      page = 1,
+      limit = 10,
+      search = "",
+      sortBy = "createdAt",
+      sortOrder = "desc",
+      type,
+    } = req.query;
+
+    // Pagination validation
+    const currentPage = Math.max(1, parseInt(page, 10) || 1);
+    const pageLimit = Math.min(
+      50,
+      Math.max(1, parseInt(limit, 10) || 10)
+    );
+
+    const skip = (currentPage - 1) * pageLimit;
+
+    // Allowed sorting fields
+    const allowedSortFields = [
+      "createdAt",
+      "updatedAt",
+      "title",
+      "type",
+    ];
+
+    const allowedSortOrders = ["asc", "desc"];
+
+    const finalSortBy = allowedSortFields.includes(sortBy)
+      ? sortBy
+      : "createdAt";
+
+    const finalSortOrder = allowedSortOrders.includes(sortOrder)
+      ? sortOrder
+      : "desc";
+
+    // Allowed content types
+    const validTypes = [
+      "BLOG",
+      "YOUTUBE_DESCRIPTION",
+      "SOCIAL_CAPTION",
+    ];
+
+    if (type && !validTypes.includes(type)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid content type.",
+      });
+    }
+
+    // Build Prisma filter
+    const where = {
+      userId: req.user.id,
+      ...(type && { type }),
+      ...(search.trim() && {
+        OR: [
+          {
+            title: {
+              contains: search.trim(),
+              mode: "insensitive",
+            },
+          },
+          {
+            prompt: {
+              contains: search.trim(),
+              mode: "insensitive",
+            },
+          },
+          {
+            content: {
+              contains: search.trim(),
+              mode: "insensitive",
+            },
+          },
+        ],
+      }),
+    };
+
+    // Fetch content and count in parallel
+    const [contents, totalContents] = await Promise.all([
+      prisma.generatedContent.findMany({
+        where,
+        orderBy: {
+          [finalSortBy]: finalSortOrder,
+        },
+        skip,
+        take: pageLimit,
+      }),
+
+      prisma.generatedContent.count({
+        where,
+      }),
+    ]);
+
+    const totalPages = Math.ceil(totalContents / pageLimit);
+
+    return res.status(200).json({
+      success: true,
+      message: "Your content fetched successfully.",
+      contents,
+      pagination: {
+        totalContents,
+        totalPages,
+        currentPage,
+        pageLimit,
+        hasNextPage: currentPage < totalPages,
+        hasPrevPage: currentPage > 1,
+      },
+    });
+  } catch (error) {
+    console.error("Get my content error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch your content.",
+    });
+  }
+};
