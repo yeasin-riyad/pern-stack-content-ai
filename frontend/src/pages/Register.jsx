@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -116,10 +117,12 @@ const Register = ({ onRegister }) => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#101916] p-4 lg:h-screen lg:overflow-hidden">
-      <div className="grid w-full max-w-6xl overflow-auto no-scrollbar rounded-xl border border-[#29382F] bg-[#17221D] lg:h-full lg:max-h-[min(92vh,760px)] lg:grid-cols-2">
+    <div className="min-h-screen overflow-y-auto bg-[#101916] p-4 sm:p-6 lg:p-8">
+      <div className="mx-auto grid w-full max-w-6xl overflow-hidden rounded-xl border border-[#29382F] bg-[#17221D] lg:min-h-[760px] lg:grid-cols-2">
+
         {/* Left Side - Branding */}
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#1D3026] p-8 text-[#E8EEE9] lg:flex">
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#1D3026] p-8 text-[#E8EEE9] lg:flex xl:p-10">
+          {/* Background Effects */}
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
           <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-emerald-300/10 blur-3xl" />
 
@@ -135,7 +138,7 @@ const Register = ({ onRegister }) => {
           </div>
 
           {/* Main Content */}
-          <div className="relative z-10 my-4">
+          <div className="relative z-10 my-10">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs">
               <WandSparkles className="h-3.5 w-3.5" />
               Your AI Content Partner
@@ -143,15 +146,17 @@ const Register = ({ onRegister }) => {
 
             <h1 className="max-w-lg text-3xl font-bold leading-tight tracking-tight xl:text-4xl">
               Turn your ideas into
-              <span className="text-[#79B99A]"> amazing content.</span>
+              <span className="text-[#79B99A]">
+                {" "}amazing content.
+              </span>
             </h1>
 
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#B7C9BC]">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#B7C9BC]">
               Create engaging blogs, YouTube descriptions, and social media
               captions in seconds with the power of AI.
             </p>
 
-            <div className="mt-5 space-y-2.5">
+            <div className="mt-6 space-y-3">
               {[
                 "Generate high-quality blog posts",
                 "Create engaging YouTube descriptions",
@@ -160,7 +165,7 @@ const Register = ({ onRegister }) => {
                 <div key={feature} className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-[#79B99A]" />
 
-                  <span className="text-xs font-medium text-white/90">
+                  <span className="text-sm font-medium text-white/90">
                     {feature}
                   </span>
                 </div>
@@ -175,10 +180,11 @@ const Register = ({ onRegister }) => {
         </div>
 
         {/* Right Side - Register Form */}
-        <div className="no-scrollbar flex items-center justify-center overflow-y-auto px-5 py-6 sm:px-8 lg:px-10">
+        <div className="flex items-center justify-center px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
           <div className="w-full max-w-md">
+
             {/* Mobile Logo */}
-            <div className="mb-5 flex items-center justify-center gap-2 lg:hidden">
+            <div className="mb-6 flex items-center justify-center gap-2 lg:hidden">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D3026] text-[#79B99A]">
                 <Sparkles className="h-4 w-4" />
               </div>
@@ -189,7 +195,7 @@ const Register = ({ onRegister }) => {
             </div>
 
             {/* Heading */}
-            <div className="mb-4">
+            <div className="mb-5">
               <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1D3026] text-[#79B99A]">
                 <Sparkles className="h-5 w-5" />
               </div>
@@ -198,14 +204,15 @@ const Register = ({ onRegister }) => {
                 Create your account
               </h2>
 
-              <p className="mt-1 text-sm leading-relaxed text-[#899B8E]">
+              <p className="mt-2 text-sm leading-relaxed text-[#899B8E]">
                 Start creating amazing content with AI. It only takes a minute.
               </p>
             </div>
 
-            <Card className="border-0 bg-transparent p-2 shadow-none">
+            <Card className="border-0 bg-transparent p-0 shadow-none">
               <CardContent className="p-0">
                 <form onSubmit={handleSubmit} className="space-y-4">
+
                   {/* Full Name */}
                   <div className="space-y-2">
                     <Label htmlFor="name" className="text-[#C7D4CA]">
@@ -225,13 +232,13 @@ const Register = ({ onRegister }) => {
                         required
                         autoComplete="name"
                         disabled={loading}
-                        className="h-10 border-[#34473A] bg-[#111B15] pl-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
+                        className="h-11 border-[#34473A] bg-[#111B15] pl-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
                       />
                     </div>
                   </div>
 
                   {/* Email */}
-                  <div className="space-y-1">
+                  <div className="space-y-2">
                     <Label htmlFor="email" className="text-[#C7D4CA]">
                       Email address
                     </Label>
@@ -249,13 +256,13 @@ const Register = ({ onRegister }) => {
                         required
                         autoComplete="email"
                         disabled={loading}
-                        className="h-10 border-[#34473A] bg-[#111B15] pl-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
+                        className="h-11 border-[#34473A] bg-[#111B15] pl-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
                       />
                     </div>
                   </div>
 
                   {/* Password */}
-                  <div className="space-y-1">
+                  <div className="space-y-2">
                     <Label htmlFor="password" className="text-[#C7D4CA]">
                       Password
                     </Label>
@@ -274,16 +281,14 @@ const Register = ({ onRegister }) => {
                         minLength={8}
                         autoComplete="new-password"
                         disabled={loading}
-                        className="h-10 border-[#34473A] bg-[#111B15] pl-10 pr-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
+                        className="h-11 border-[#34473A] bg-[#111B15] pl-10 pr-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
                       />
 
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-[#718477] hover:text-[#E8EEE9]"
-                        aria-label={
-                          showPassword ? "Hide password" : "Show password"
-                        }
+                        aria-label={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? (
                           <EyeOff className="h-4 w-4" />
@@ -299,7 +304,7 @@ const Register = ({ onRegister }) => {
                   </div>
 
                   {/* Confirm Password */}
-                  <div className="space-y-1">
+                  <div className="space-y-2">
                     <Label
                       htmlFor="confirmPassword"
                       className="text-[#C7D4CA]"
@@ -320,7 +325,7 @@ const Register = ({ onRegister }) => {
                         required
                         autoComplete="new-password"
                         disabled={loading}
-                        className="h-10 border-[#34473A] bg-[#111B15] pl-10 pr-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
+                        className="h-11 border-[#34473A] bg-[#111B15] pl-10 pr-10 text-[#E8EEE9] placeholder:text-[#718477] focus-visible:ring-[#65A987]"
                       />
 
                       <button
@@ -354,11 +359,11 @@ const Register = ({ onRegister }) => {
                     </div>
                   )}
 
-                  {/* Submit */}
+                  {/* Submit Button */}
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="h-10 w-full bg-[#65A987] font-semibold text-[#101916] hover:bg-[#79B99A] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="h-11 w-full bg-[#65A987] font-semibold text-[#101916] hover:bg-[#79B99A] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {loading ? "Creating account..." : "Create Account"}
 
@@ -367,7 +372,7 @@ const Register = ({ onRegister }) => {
                 </form>
 
                 {/* Divider */}
-                <div className="my-4 flex items-center gap-3">
+                <div className="my-5 flex items-center gap-3">
                   <div className="h-px flex-1 bg-[#29382F]" />
                   <span className="text-xs text-[#718477]">or</span>
                   <div className="h-px flex-1 bg-[#29382F]" />
@@ -379,18 +384,18 @@ const Register = ({ onRegister }) => {
                   variant="outline"
                   onClick={handleDemoLogin}
                   disabled={loading}
-                  className="h-10 w-full border-[#405347] bg-transparent font-semibold text-[#E8EEE9] hover:bg-[#1D3026] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                  className="h-11 w-full border-[#405347] bg-transparent font-semibold text-[#E8EEE9] hover:bg-[#1D3026] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Zap className="mr-2 h-4 w-4 text-[#79B99A]" />
                   Try Demo Account
                 </Button>
 
-                <p className="mt-2 text-center text-xs text-[#718477]">
+                <p className="mt-3 text-center text-xs text-[#718477]">
                   Demo: mazumderyeasin98@gmail.com / 12345678
                 </p>
 
                 {/* Login Link */}
-                <p className="mt-4 text-center text-sm text-[#899B8E]">
+                <p className="mt-5 text-center text-sm text-[#899B8E]">
                   Already have an account?{" "}
                   <Link
                     to="/login"
@@ -401,7 +406,7 @@ const Register = ({ onRegister }) => {
                 </p>
 
                 {/* Terms */}
-                <p className="mt-3 text-center text-xs leading-relaxed text-[#718477]">
+                <p className="mt-4 text-center text-xs leading-relaxed text-[#718477]">
                   By creating an account, you agree to our{" "}
                   <Link
                     to="/terms"
