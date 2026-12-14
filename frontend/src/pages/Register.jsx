@@ -87,7 +87,7 @@ const Register = ({ onRegister }) => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#101916] p-4 lg:h-screen lg:overflow-hidden">
-      <div className="grid w-full max-w-6xl overflow-hidden rounded-xl border border-[#29382F] bg-[#17221D] lg:h-full lg:max-h-[min(92vh,760px)] lg:grid-cols-2">
+      <div className="grid w-full max-w-6xl overflow-auto no-scrollbar rounded-xl border border-[#29382F] bg-[#17221D] lg:h-full lg:max-h-[min(92vh,760px)] lg:grid-cols-2">
         {/* Left Side - Branding */}
         <div className="relative hidden flex-col justify-between overflow-hidden bg-[#1D3026] p-8 text-[#E8EEE9] lg:flex">
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
