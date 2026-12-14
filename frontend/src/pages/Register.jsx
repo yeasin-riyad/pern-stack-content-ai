@@ -264,7 +264,7 @@ const Register = ({ onRegister }) => {
                     </div>
 
                     <p className="text-xs text-[#718477]">
-                      Must be at least 6 characters.
+                      Must be at least 8 characters.
                     </p>
                   </div>
 
