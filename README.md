@@ -392,8 +392,8 @@ Contributions, suggestions, and feedback are welcome.
 
 Full Stack Developer
 
-- GitHub: [Your GitHub Profile](https://github.com/)
-- LinkedIn: [Your LinkedIn Profile](https://linkedin.com/)
+- GitHub:(https://github.com/yeasin-riyad)
+- LinkedIn:(https://www.linkedin.com/in/mdyeasinmazumder/)
 
 ---
 
